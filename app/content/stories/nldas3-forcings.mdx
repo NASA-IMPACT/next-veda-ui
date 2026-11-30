@@ -48,7 +48,7 @@ taxonomy:
   </Figure>
 </Block>
 
-<Block type="wide">
+<Block type='wide'>
   <Prose>
   ### Background Fields
   In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
@@ -75,7 +75,7 @@ taxonomy:
   </Figure>
 </Block>
 
-<Block type="wide">
+<Block type='wide'>
   <Prose>
   Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
 
@@ -102,7 +102,7 @@ taxonomy:
   </Figure>
 </Block>
 
-<Block type="wide">
+<Block type='wide'>
   <Prose>
   First, each dataset is bilinearly interpolated to an intermediate 4 km grid, spatially redistributed using local monthly cloud frequency, and accumulated to daily totals. Then, an optimal interpolation technique based on the Bratseth algorithm adjusts the MERRA-2 background based on the CaPA and IMERG inputs in proportion to their spatial error covariance (Bratseth, 1986). Due to high-elevation biases and observation sparsity for some locations, CaPA observations are only retained if they exceed a high threshold of confidence. The resulting blended 4 km daily estimate is then downscaled to 1 km using the same monthly cloud-frequency method and finally disaggregated to an hourly cadence according to the precipitation timing in MERRA-2 and IMERG.
   </Prose>
