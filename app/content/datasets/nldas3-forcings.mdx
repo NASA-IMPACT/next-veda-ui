@@ -59,7 +59,7 @@ taxonomy:
 <Block>
   <Prose>
   ### Downscaling and Correction
-  To achieve the 1 km spatial resolution of NLDAS-3, variable-specific downscaling methods are applied to the coarse background fields. Near-surface air temperature is downscaled using a novel dynamic lapse rate regression developed in (Whitney et al., 2025) which infers the local atmospheric temperature profile using adjacent MERRA-2 points rather than relying on a typical static lapse rate assumption. After determining the local lapse rate at the MERRA-2 resolution, 1 km temperatures are estimated by rescaling the coarse temperatures to the high-resolution terrain provided by the Multierror-Removed Improved-Terrain (MERIT) dataset. Once surface temperatures are adapted to the 1 km domain, they are further used to downscale MERRA-2 pressure via the hydrostatic equation, as well as humidity via Wexler’s equation.
+  To achieve the 1 km spatial resolution of NLDAS-3, variable-specific downscaling methods are applied to the coarse background fields. Near-surface air temperature is downscaled using a novel dynamic lapse rate regression developed in (Whitney et al., 2025) which infers the local atmospheric temperature profile using adjacent MERRA-2 points rather than relying on a typical static lapse rate assumption. After determining the local lapse rate at the MERRA-2 resolution, 1 km temperatures are estimated by rescaling the coarse temperatures to the high-resolution terrain provided by the Multierror-Removed Improved-Terrain (MERIT) dataset. Once surface temperatures are adapted to the 1 km domain, they are further used to downscale MERRA-2 pressure via the hydrostatic equation, as well as humidity via Wexler’s equation (Cosgrove et al., 2003).
   </Prose>
   <Figure>
     <CompareImage
@@ -80,7 +80,7 @@ taxonomy:
   <Prose>
   Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
 
-  Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
+  Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites. For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
   </Prose>
 </Block>
 
@@ -128,7 +128,7 @@ taxonomy:
 <Block>
   <Prose>
   ### Looking Ahead to FINAL Forcing Data
-  After receiving feedback from early adopters of the NLDAS-3 BETA forcing dataset, the Water Insight team is implementing a series of improvements that will eventually be released as FINAL, and used to drive an updated land surface model run. In particular, the dynamic lapse rate correction routine will be updated to resolve coastal artifacts, and the precipitation blend will be updated to improve representation of orographic and high-intensity rainfall events.
+  After receiving feedback from early adopters of the NLDAS-3 BETA forcing dataset, the Water Insight team is implementing a series of improvements that will eventually be released as FINAL, and used to drive an updated land surface model run. In particular, the dynamic lapse rate correction routine will be updated to resolve coastal artifacts, and the precipitation blend will be updated to improve representation of orographic and high-intensity rainfall events. The FINAL forcing data release target is March 2027.
 
   ### Acquiring BETA Forcing Data
   Hourly, daily, and monthly aggregates of NLDAS-3 BETA forcing data (2001-2023) are publicly available for download from the Water Insight AWS S3 Bucket:
