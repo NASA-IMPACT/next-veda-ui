@@ -48,13 +48,14 @@ taxonomy:
   </Figure>
 </Block>
 
-<Prose>
-### Background Fields
-Drought usually begins in the top layer of soil. Looking at the NLDAS Soil Moisture maps, 01 August 2007 is a sea of blue, indicating exceptionally wet soils in the top 1-meter. Fast forward to 01 August 2011, and the map is covered in deep reds. This tells USDM authors that the soil is critically dry, meaning crops and pastures are in immediate need of rainfall. In many cases, one good rainfall isn’t nearly enough to relieve the drought. 
-</Prose>
-<Prose>
-In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
-</Prose>
+<Block>
+  <Prose>
+  ### Background Fields
+  Drought usually begins in the top layer of soil. Looking at the NLDAS Soil Moisture maps, 01 August 2007 is a sea of blue, indicating exceptionally wet soils in the top 1-meter. Fast forward to 01 August 2011, and the map is covered in deep reds. This tells USDM authors that the soil is critically dry, meaning crops and pastures are in immediate need of rainfall. In many cases, one good rainfall isn’t nearly enough to relieve the drought. 
+
+  In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
+  </Prose>
+</Block>
 
 <Block>
   <Prose>
@@ -76,12 +77,13 @@ In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made sub
   </Figure>
 </Block>
 
-<Prose>
-Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
-</Prose>
-<Prose>
-Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. . The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
-</Prose>
+<Block>
+  <Prose>
+  Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
+
+  Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. . The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
+  </Prose>
+</Block>
 
 <Block>
   <Prose>
@@ -104,55 +106,56 @@ Coarse-resolution downward shortwave and longwave radiation are obtained from th
 </Block>
 
 <Block>
-    <Prose>
-    ### Near Real-Time Source Data
-    Many of the source datasets required for the retrospective NLDAS-3 forcings have multi-day latencies. To provide near-real-time land surface diagnostics, the Water Insight team plans to release Early and Late Look model runs. The Early Look will be generated the day after an event, relying mainly on GEOS-IT forcings alongside GOES and IMERG-Early satellite observations. The Late Look will be released once MERRA-2 becomes available (about three weeks later) and integrates IMERG-Late and CaPA precipitation data. Finally, the Retrospective dataset will be produced once CERES SYN1deg and additional satellite retrievals needed for land surface data assimilation are available, several months after the event. With the exception of wind and precipitation, all forcing variables derived from GEOS-IT are bias-corrected to match the distribution of MERRA-2. 
-    </Prose>
+  <Prose>
+  ### Near Real-Time Source Data
+  Many of the source datasets required for the retrospective NLDAS-3 forcings have multi-day latencies. To provide near-real-time land surface diagnostics, the Water Insight team plans to release Early and Late Look model runs. The Early Look will be generated the day after an event, relying mainly on GEOS-IT forcings alongside GOES and IMERG-Early satellite observations. The Late Look will be released once MERRA-2 becomes available (about three weeks later) and integrates IMERG-Late and CaPA precipitation data. Finally, the Retrospective dataset will be produced once CERES SYN1deg and additional satellite retrievals needed for land surface data assimilation are available, several months after the event. With the exception of wind and precipitation, all forcing variables derived from GEOS-IT are bias-corrected to match the distribution of MERRA-2. 
+  </Prose>
 
-    <Figure>
-      <Image
-        src={'/images/story/nldas3-forcings/nldas3-forcings_nrt-table.png'}
-        alt=''
-        align='center'
-        />
-    <Caption>NLDAS-3 Product Timeline</Caption>
-    </Figure>
+  <Figure>
+    <Image
+      src={'/images/story/nldas3-forcings/nldas3-forcings_nrt-table.png'}
+      alt=''
+      align='center'
+      />
+  <Caption>NLDAS-3 Product Timeline</Caption>
+  </Figure>
 </Block>
 
 <Block>
-    <Prose>
-    ### Acquiring BETA Forcing Data
-    Hourly, daily, and monthly aggregates of NLDAS-3 BETA forcing data (2001-2023) are publicly available for download from the Water Insight AWS S3 Bucket:
+  <Prose>
+  ### Acquiring BETA Forcing Data
+  Hourly, daily, and monthly aggregates of NLDAS-3 BETA forcing data (2001-2023) are publicly available for download from the Water Insight AWS S3 Bucket:
 
-    [s3://nasa-waterinsight/NLDAS3/forcing/](s3://nasa-waterinsight/NLDAS3/forcing/)
+  [s3://nasa-waterinsight/NLDAS3/forcing/](s3://nasa-waterinsight/NLDAS3/forcing/)
 
-    For instructions on how to access the data, visit the Water Insight github page here:
+  For instructions on how to access the data, visit the Water Insight github page here:
 
-    [https://github.com/NASAWaterInsight/NLDAS-3](https://github.com/NASAWaterInsight/NLDAS-3#data-access)
-    </Prose>
+  [https://github.com/NASAWaterInsight/NLDAS-3](https://github.com/NASAWaterInsight/NLDAS-3#data-access)
+  </Prose>
 </Block>
 
+<Block>
+  <Prose>
+  ### Authorship
+  Writers: Mitchell Dodson<sup>1</sup>, Trent Cowan<sup>1</sup>
+  <sup>1</sup> The University of Alabama in Huntsville (UAH)
 
-<Prose>
-### Authorship
-Writers: Mitchell Dodson<sup>1</sup>, Trent Cowan<sup>1</sup>
-<sup>1</sup> The University of Alabama in Huntsville (UAH)
+  ### Citations
+  Maina, F. Z., and Coauthors, 2026: Retrospective and Near-Real-Time Surface Meteorology in the North American Land Data Assimilation System Phase 3 (NLDAS-3). J. Hydrometeor., 27, 1713–1744, https://doi.org/10.1175/JHM-D-26-0022.1.
 
-### Citations
-Maina, F. Z., and Coauthors, 2026: Retrospective and Near-Real-Time Surface Meteorology in the North American Land Data Assimilation System Phase 3 (NLDAS-3). J. Hydrometeor., 27, 1713–1744, https://doi.org/10.1175/JHM-D-26-0022.1.
+  Bratseth, A.M. (1986), Statistical interpolation by means of successive corrections. Tellus A, 38A: 439-447. https://doi.org/10.1111/j.1600-0870.1986.tb00476.x
 
-Bratseth, A.M. (1986), Statistical interpolation by means of successive corrections. Tellus A, 38A: 439-447. https://doi.org/10.1111/j.1600-0870.1986.tb00476.x
+  Cosgrove, B. A., Lohmann, D., Mitchell, K. E., Houser, P. R., Wood, E. F., Schaake, J. C., et al. (2003). Real-time and retrospective forcing in the North American Land Data Assimilation System (NLDAS) project. Journal of Geophysical Research: Atmospheres, 108(D22). https://doi.org/10.1029/2002JD003118
 
-Cosgrove, B. A., Lohmann, D., Mitchell, K. E., Houser, P. R., Wood, E. F., Schaake, J. C., et al. (2003). Real-time and retrospective forcing in the North American Land Data Assimilation System (NLDAS) project. Journal of Geophysical Research: Atmospheres, 108(D22). https://doi.org/10.1029/2002JD003118
+  Whitney, K. M., S. V. Kumar, D. M. Mocko, J. M. Pflug, J. D. Bolten, F. Z. Maina, M. L. Wrzesien, and C. R. Hain, 2025: Quantifying the Impacts of Dynamic Lapse Regimes on Snow Simulations over Complex Terrains. J. Hydrometeor., 26, 1525–1560, https://doi.org/10.1175/JHM-D-25-0021.1.
 
-Whitney, K. M., S. V. Kumar, D. M. Mocko, J. M. Pflug, J. D. Bolten, F. Z. Maina, M. L. Wrzesien, and C. R. Hain, 2025: Quantifying the Impacts of Dynamic Lapse Regimes on Snow Simulations over Complex Terrains. J. Hydrometeor., 26, 1525–1560, https://doi.org/10.1175/JHM-D-25-0021.1.
+  Liston, G. E., and K. Elder, 2006: A Meteorological Distribution System for High-Resolution Terrestrial Modeling (MicroMet). J. Hydrometeor., 7, 217–234, https://doi.org/10.1175/JHM486.1.
 
-Liston, G. E., and K. Elder, 2006: A Meteorological Distribution System for High-Resolution Terrestrial Modeling (MicroMet). J. Hydrometeor., 7, 217–234, https://doi.org/10.1175/JHM486.1.
+  ### Authorship
+  Writers: Trent Cowan<sup>1</sup>, Mitchell Dodson<sup>1</sup>, Jonathan Case<sup>1</sup>, David Mocko<sup>2</sup>, Kim Locke<sup>2</sup>, Ryan Wade<sup>1</sup>
 
-### Authorship
-Writers: Trent Cowan<sup>1</sup>, Mitchell Dodson<sup>1</sup>, Jonathan Case<sup>1</sup>, David Mocko<sup>2</sup>, Kim Locke<sup>2</sup>, Ryan Wade<sup>1</sup>
+  <sup>1</sup> The University of Alabama in Huntsville (UAH)
 
-<sup>1</sup> The University of Alabama in Huntsville (UAH)
-
-<sup>2</sup> Goddard Space Flight Center (GSFC)
-</Prose>
+  <sup>2</sup> Goddard Space Flight Center (GSFC)
+  </Prose>
+</Block>
