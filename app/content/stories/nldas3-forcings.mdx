@@ -24,85 +24,84 @@ taxonomy:
 
 <Block>
     <Prose>
-    *Spatial Resolution:* 0.01 degree (~1km)
-    *Domain Size*: North America, (7 to 72<sup>o</sup> latitude, -169 to -52<sup>o</sup> longitude)
-    *Temporal Frequency* hourly, daily, and monthly
-    *Latency*: multiple releases (Early: ~1 day, Late: ~3 weeks, Retrospective, ~6 months)
+    **Spatial Resolution:** 0.01 degree (~1km)
+
+    **Domain Size**: North America, (7 to 72<sup>o</sup> latitude, -169 to -52<sup>o</sup> longitude)
+
+    **Temporal Frequency** hourly, daily, and monthly
+
+    **Latency**: multiple releases (Early: ~1 day, Late: ~3 weeks, Retrospective, ~6 months)
     </Prose>
 </Block>
 
 <Block>
-    <Prose>
-    Land surface models like Noah-MP rely on near-surface weather data known as atmospheric forcings to set the upper boundary conditions that drive simulated processes on the ground. These inputs include precipitation, air temperature, humidity, air pressure, wind speed and direction, incoming solar radiation (shortwave), and downward thermal (longwave) radiation. Accurately capturing these weather conditions is critical for realistically simulating the state of the land. Together, they determine how much water enters the system through rain, snow, or dew, how strongly the atmosphere pulls moisture back out through evaporation or plant transpiration, and how energy is balanced at the surface. This story provides an overview of how NLDAS-3 forcings were calculated; for more detailed information about the algorithms and approaches used, see (Maina et al., 2026).
-    </Prose>
-
-    <Figure>
-      <Image
-        src={'/images/story/nldas3-forcings/nldas3-forcings_variable-table.png'}
-        alt='Near-surface air temperature, near-surface specific humidity, surface pressure, northward wind, eastward wind, downward longwave radiation at the surface, downward shortwave radiation at the surface, total precipitation amount'
-        align='center'
-        />
+  <Prose>
+  Land surface models like Noah-MP rely on near-surface weather data known as atmospheric forcings to set the upper boundary conditions that drive simulated processes on the ground. These inputs include precipitation, air temperature, humidity, air pressure, wind speed and direction, incoming solar radiation (shortwave), and downward thermal (longwave) radiation. Accurately capturing these weather conditions is critical for realistically simulating the state of the land. Together, they determine how much water enters the system through rain, snow, or dew, how strongly the atmosphere pulls moisture back out through evaporation or plant transpiration, and how energy is balanced at the surface. This story provides an overview of how NLDAS-3 forcings were calculated; for more detailed information about the algorithms and approaches used, see (Maina et al., 2026).
+  </Prose>
+  <Figure>
+    <Image
+      src={'/images/story/nldas3-forcings/nldas3-forcings_variable-table.png'}
+      alt='Near-surface air temperature, near-surface specific humidity, surface pressure, northward wind, eastward wind, downward longwave radiation at the surface, downward shortwave radiation at the surface, total precipitation amount'
+      align='center'
+      />
     <Caption>NLDAS-3 Forcing Variable Naming and Units</Caption>
-    </Figure>
+  </Figure>
 </Block>
 
 <Block>
-    <Prose>
-    ### Background Fields
-    Drought usually begins in the top layer of soil. Looking at the NLDAS Soil Moisture maps, 01 August 2007 is a sea of blue, indicating exceptionally wet soils in the top 1-meter. Fast forward to 01 August 2011, and the map is covered in deep reds. This tells USDM authors that the soil is critically dry, meaning crops and pastures are in immediate need of rainfall. In many cases, one good rainfall isn’t nearly enough to relieve the drought. 
-    </Prose>
+  <Prose>
+  ### Background Fields
+  Drought usually begins in the top layer of soil. Looking at the NLDAS Soil Moisture maps, 01 August 2007 is a sea of blue, indicating exceptionally wet soils in the top 1-meter. Fast forward to 01 August 2011, and the map is covered in deep reds. This tells USDM authors that the soil is critically dry, meaning crops and pastures are in immediate need of rainfall. In many cases, one good rainfall isn’t nearly enough to relieve the drought. 
+  </Prose>
+  <Prose>
+  In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
+  </Prose>
+</Block>
 
-    <Prose>
-    In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
-    </Prose>
+<Block>
+  <Prose>
+  ### Downscaling and Correction
+  To achieve the 1 km spatial resolution of NLDAS-3, variable-specific downscaling methods are applied to the coarse background fields. Near-surface air temperature is downscaled using a novel dynamic lapse rate regression developed in (Whitney et al., 2025) which infers the local atmospheric temperature profile using adjacent MERRA-2 points rather than relying on a typical static lapse rate assumption. After determining the local lapse rate at the MERRA-2 resolution, 1 km temperatures are estimated by rescaling the coarse temperatures to the high-resolution terrain provided by the Multierror-Removed Improved-Terrain (MERIT) dataset. Once surface temperatures are adapted to the 1 km domain, they are further used to downscale MERRA-2 pressure via the hydrostatic equation, as well as humidity via Wexler’s equation.
+  </Prose>
+  <Figure>
+    <CompareImage
+      leftImageSrc='/images/story/nldas3-forcings/cca_nldas2_forcing_temp_20200315.png'
+      leftImageAlt='NLDAS-2 Air Temperature at 2m (2020-03-15)'
+      leftImageLabel='NLDAS-2 (March 15, 2020)'
+      rightImageSrc='/images/story/nldas3-forcings/cca_nldas3_forcing_temp_20200315.png'
+      rightImageAlt='NLDAS-3 Air Temperature at 2m (2020-03-15)'
+      rightImageLabel='NLDAS-3 (March 15, 2020)'
+    />
+    <Caption>
+      Comparison of NLDAS-2 and NLDAS-3 2m Air Temperature
+    </Caption>
+  </Figure>
+  <Prose>
+  Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
+  </Prose>
+  <Prose>
+  Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. . The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
+  </Prose>
+</Block>
 
-  </Block>
+<Block>
+  <Prose>
+  The rate and spatial distribution of precipitation strongly govern land surface processes; however, it is a particularly challenging variable to downscale due to limitations in the spatial resolution, temporal frequency, domain coverage, and latency of source products.  To construct a seamless North American precipitation forcing, initial NLDAS-3 runs utilize a blend of three data sources. These include the MERRA-2 background (~50 km, hourly), gauge-corrected microwave observations from Integrated Multi-satellitE Retrievals for GPM (IMERG; ~10 km, 30-minute), as well as radar and gauge-based observations from the Canadian Precipitation Analysis (CaPA; ~10 km, daily). First, each dataset is bilinearly interpolated to an intermediate 4 km grid, spatially redistributed using local monthly cloud frequency, and accumulated to daily totals. Then, an optimal interpolation technique based on the Bratseth algorithm adjusts the MERRA-2 background based on the CaPA and IMERG inputs in proportion to their spatial error covariance (Bratseth, 1986). Due to high-elevation biases and observation sparsity for some locations, CaPA observations are only retained if they exceed a high threshold of confidence. The resulting blended 4 km daily estimate is then downscaled to 1 km using the same monthly cloud-frequency method and finally disaggregated to an hourly cadence according to the precipitation timing in MERRA-2 and IMERG.
+  </Prose>
 
-  <Block>
-    <Prose>
-    ### Downscaling and Correction
-    To achieve the 1 km spatial resolution of NLDAS-3, variable-specific downscaling methods are applied to the coarse background fields. Near-surface air temperature is downscaled using a novel dynamic lapse rate regression developed in (Whitney et al., 2025) which infers the local atmospheric temperature profile using adjacent MERRA-2 points rather than relying on a typical static lapse rate assumption. After determining the local lapse rate at the MERRA-2 resolution, 1 km temperatures are estimated by rescaling the coarse temperatures to the high-resolution terrain provided by the Multierror-Removed Improved-Terrain (MERIT) dataset. Once surface temperatures are adapted to the 1 km domain, they are further used to downscale MERRA-2 pressure via the hydrostatic equation, as well as humidity via Wexler’s equation.
-    </Prose>
-
-    <Figure>
-      <CompareImage
-        leftImageSrc='/images/story/nldas3-forcings/cca_nldas2_forcing_temp_20200315.png'
-        leftImageAlt='NLDAS-2 Air Temperature at 2m (2020-03-15)'
-        leftImageLabel='NLDAS-2 (March 15, 2020)'
-        rightImageSrc='/images/story/nldas3-forcings/cca_nldas3_forcing_temp_20200315.png'
-        rightImageAlt='NLDAS-3 Air Temperature at 2m (2020-03-15)'
-        rightImageLabel='NLDAS-3 (March 15, 2020)'
-      />
-      <Caption>
-        Comparison of NLDAS-2 and NLDAS-3 2m Air Temperature
-      </Caption>
-    </Figure>
-
-    <Prose>
-    Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
-    </Prose>
-
-    <Prose>
-    Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. . The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
-    </Prose>
-
-    <Prose>
-    The rate and spatial distribution of precipitation strongly govern land surface processes; however, it is a particularly challenging variable to downscale due to limitations in the spatial resolution, temporal frequency, domain coverage, and latency of source products.  To construct a seamless North American precipitation forcing, initial NLDAS-3 runs utilize a blend of three data sources. These include the MERRA-2 background (~50 km, hourly), gauge-corrected microwave observations from Integrated Multi-satellitE Retrievals for GPM (IMERG; ~10 km, 30-minute), as well as radar and gauge-based observations from the Canadian Precipitation Analysis (CaPA; ~10 km, daily). First, each dataset is bilinearly interpolated to an intermediate 4 km grid, spatially redistributed using local monthly cloud frequency, and accumulated to daily totals. Then, an optimal interpolation technique based on the Bratseth algorithm adjusts the MERRA-2 background based on the CaPA and IMERG inputs in proportion to their spatial error covariance (Bratseth, 1986). Due to high-elevation biases and observation sparsity for some locations, CaPA observations are only retained if they exceed a high threshold of confidence. The resulting blended 4 km daily estimate is then downscaled to 1 km using the same monthly cloud-frequency method and finally disaggregated to an hourly cadence according to the precipitation timing in MERRA-2 and IMERG.
-    </Prose>
-
-    <Figure>
-      <CompareImage
-        leftImageSrc='/images/story/nldas3-forcings/cca_merra2_all_precip_20200315.png'
-        leftImageAlt='NLDAS-2 Total Precipitation (2020-03-15)'
-        leftImageLabel='NLDAS-2 (March 15, 2020)'
-        rightImageSrc='/images/story/nldas3-forcings/cca_nldas3_forcing_precip_20200315.png'
-        rightImageAlt='NLDAS-3 Total Precipitation (2020-03-15)'
-        rightImageLabel='NLDAS-3 (March 15, 2020)'
-      />
-      <Caption>
-        Comparison of MERRA-2 and NLDAS-3 2m Daily Precipitation
-      </Caption>
-    </Figure>
+  <Figure>
+    <CompareImage
+      leftImageSrc='/images/story/nldas3-forcings/cca_merra2_all_precip_20200315.png'
+      leftImageAlt='NLDAS-2 Total Precipitation (2020-03-15)'
+      leftImageLabel='NLDAS-2 (March 15, 2020)'
+      rightImageSrc='/images/story/nldas3-forcings/cca_nldas3_forcing_precip_20200315.png'
+      rightImageAlt='NLDAS-3 Total Precipitation (2020-03-15)'
+      rightImageLabel='NLDAS-3 (March 15, 2020)'
+    />
+    <Caption>
+      Comparison of MERRA-2 and NLDAS-3 2m Daily Precipitation
+    </Caption>
+  </Figure>
 </Block>
 
 <Block>
@@ -132,7 +131,6 @@ taxonomy:
 
     [https://github.com/NASAWaterInsight/NLDAS-3](https://github.com/NASAWaterInsight/NLDAS-3#data-access)
     </Prose>
-
 </Block>
 
 
@@ -142,7 +140,6 @@ taxonomy:
     Writers: Mitchell Dodson<sup>1</sup>, Trent Cowan<sup>1</sup>
     <sup>1</sup> The University of Alabama in Huntsville (UAH)
     </Prose>
-
     <Prose>
     ### Citations
     Maina, F. Z., and Coauthors, 2026: Retrospective and Near-Real-Time Surface Meteorology in the North American Land Data Assimilation System Phase 3 (NLDAS-3). J. Hydrometeor., 27, 1713–1744, https://doi.org/10.1175/JHM-D-26-0022.1.
@@ -156,7 +153,6 @@ taxonomy:
     Liston, G. E., and K. Elder, 2006: A Meteorological Distribution System for High-Resolution Terrestrial Modeling (MicroMet). J. Hydrometeor., 7, 217–234, https://doi.org/10.1175/JHM486.1.
 
     </Prose>
-
 </Block>
 
 <Block>
