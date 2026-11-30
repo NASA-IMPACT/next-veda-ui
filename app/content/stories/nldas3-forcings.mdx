@@ -48,15 +48,13 @@ taxonomy:
   </Figure>
 </Block>
 
-<Block>
-  <Prose>
-  ### Background Fields
-  Drought usually begins in the top layer of soil. Looking at the NLDAS Soil Moisture maps, 01 August 2007 is a sea of blue, indicating exceptionally wet soils in the top 1-meter. Fast forward to 01 August 2011, and the map is covered in deep reds. This tells USDM authors that the soil is critically dry, meaning crops and pastures are in immediate need of rainfall. In many cases, one good rainfall isn’t nearly enough to relieve the drought. 
-  </Prose>
-  <Prose>
-  In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
-  </Prose>
-</Block>
+<Prose>
+### Background Fields
+Drought usually begins in the top layer of soil. Looking at the NLDAS Soil Moisture maps, 01 August 2007 is a sea of blue, indicating exceptionally wet soils in the top 1-meter. Fast forward to 01 August 2011, and the map is covered in deep reds. This tells USDM authors that the soil is critically dry, meaning crops and pastures are in immediate need of rainfall. In many cases, one good rainfall isn’t nearly enough to relieve the drought. 
+</Prose>
+<Prose>
+In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
+</Prose>
 
 <Block>
   <Prose>
@@ -76,13 +74,14 @@ taxonomy:
       Comparison of NLDAS-2 and NLDAS-3 2m Air Temperature
     </Caption>
   </Figure>
-  <Prose>
-  Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
-  </Prose>
-  <Prose>
-  Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. . The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
-  </Prose>
 </Block>
+
+<Prose>
+Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
+</Prose>
+<Prose>
+Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites.For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. . The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
+</Prose>
 
 <Block>
   <Prose>
@@ -134,34 +133,26 @@ taxonomy:
 </Block>
 
 
-<Block>
-    <Prose>
-    ### Authorship
-    Writers: Mitchell Dodson<sup>1</sup>, Trent Cowan<sup>1</sup>
-    <sup>1</sup> The University of Alabama in Huntsville (UAH)
-    </Prose>
-    <Prose>
-    ### Citations
-    Maina, F. Z., and Coauthors, 2026: Retrospective and Near-Real-Time Surface Meteorology in the North American Land Data Assimilation System Phase 3 (NLDAS-3). J. Hydrometeor., 27, 1713–1744, https://doi.org/10.1175/JHM-D-26-0022.1.
+<Prose>
+### Authorship
+Writers: Mitchell Dodson<sup>1</sup>, Trent Cowan<sup>1</sup>
+<sup>1</sup> The University of Alabama in Huntsville (UAH)
 
-    Bratseth, A.M. (1986), Statistical interpolation by means of successive corrections. Tellus A, 38A: 439-447. https://doi.org/10.1111/j.1600-0870.1986.tb00476.x
+### Citations
+Maina, F. Z., and Coauthors, 2026: Retrospective and Near-Real-Time Surface Meteorology in the North American Land Data Assimilation System Phase 3 (NLDAS-3). J. Hydrometeor., 27, 1713–1744, https://doi.org/10.1175/JHM-D-26-0022.1.
 
-    Cosgrove, B. A., Lohmann, D., Mitchell, K. E., Houser, P. R., Wood, E. F., Schaake, J. C., et al. (2003). Real-time and retrospective forcing in the North American Land Data Assimilation System (NLDAS) project. Journal of Geophysical Research: Atmospheres, 108(D22). https://doi.org/10.1029/2002JD003118
+Bratseth, A.M. (1986), Statistical interpolation by means of successive corrections. Tellus A, 38A: 439-447. https://doi.org/10.1111/j.1600-0870.1986.tb00476.x
 
-    Whitney, K. M., S. V. Kumar, D. M. Mocko, J. M. Pflug, J. D. Bolten, F. Z. Maina, M. L. Wrzesien, and C. R. Hain, 2025: Quantifying the Impacts of Dynamic Lapse Regimes on Snow Simulations over Complex Terrains. J. Hydrometeor., 26, 1525–1560, https://doi.org/10.1175/JHM-D-25-0021.1.
+Cosgrove, B. A., Lohmann, D., Mitchell, K. E., Houser, P. R., Wood, E. F., Schaake, J. C., et al. (2003). Real-time and retrospective forcing in the North American Land Data Assimilation System (NLDAS) project. Journal of Geophysical Research: Atmospheres, 108(D22). https://doi.org/10.1029/2002JD003118
 
-    Liston, G. E., and K. Elder, 2006: A Meteorological Distribution System for High-Resolution Terrestrial Modeling (MicroMet). J. Hydrometeor., 7, 217–234, https://doi.org/10.1175/JHM486.1.
+Whitney, K. M., S. V. Kumar, D. M. Mocko, J. M. Pflug, J. D. Bolten, F. Z. Maina, M. L. Wrzesien, and C. R. Hain, 2025: Quantifying the Impacts of Dynamic Lapse Regimes on Snow Simulations over Complex Terrains. J. Hydrometeor., 26, 1525–1560, https://doi.org/10.1175/JHM-D-25-0021.1.
 
-    </Prose>
-</Block>
+Liston, G. E., and K. Elder, 2006: A Meteorological Distribution System for High-Resolution Terrestrial Modeling (MicroMet). J. Hydrometeor., 7, 217–234, https://doi.org/10.1175/JHM486.1.
 
-<Block>
-  <Prose>
-    #### Authorship
-    Writers: Trent Cowan<sup>1</sup>, Mitchell Dodson<sup>1</sup>, Jonathan Case<sup>1</sup>, David Mocko<sup>2</sup>, Kim Locke<sup>2</sup>, Ryan Wade<sup>1</sup>
-    
-    <sup>1</sup> The University of Alabama in Huntsville (UAH)
-    
-    <sup>2</sup> Goddard Space Flight Center (GSFC)
-  </Prose>
-</Block>
+### Authorship
+Writers: Trent Cowan<sup>1</sup>, Mitchell Dodson<sup>1</sup>, Jonathan Case<sup>1</sup>, David Mocko<sup>2</sup>, Kim Locke<sup>2</sup>, Ryan Wade<sup>1</sup>
+
+<sup>1</sup> The University of Alabama in Huntsville (UAH)
+
+<sup>2</sup> Goddard Space Flight Center (GSFC)
+</Prose>
