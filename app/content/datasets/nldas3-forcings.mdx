@@ -128,8 +128,7 @@ taxonomy:
 <Block>
   <Prose>
   ### Looking Ahead to FINAL Forcing Data
-  After receiving feedback from early adopters of the NLDAS-3 BETA forcing dataset, the Water Insight team is implementing a series of improvements that will eventually be released as FINAL, and used to drive an updated land surface model run. In particular, the dynamic lapse rate correction routine will be updated to resolve coastal artifacts, and the precipitation blend will be updated to improve representation of orographic and high-intensity rainfall events. The FINAL forcing data release target is March 2027.
-
+  After receiving feedback from early adopters of the NLDAS-3 BETA forcing dataset, the Water Insight team is implementing a series of improvements that will eventually be released as FINAL, and used to drive an updated land surface model run. In particular, the dynamic lapse rate correction routine will be updated to resolve coastal artifacts, and the precipitation blend will be updated to improve representation of orographic and high-intensity rainfall events by utilizing CaPA as the background field, and adjusting to radar-derived PRISM data where available. Beyond the updated ingredients for the blend, the new precipitation forcing calibrates the Bratseth optimal interpolation with a new algorithmic step which differentiates skill at capturing precipitation amplitude from skill at preserving spatial texture. The FINAL forcing data will be released around March of 2027.
   ### Acquiring BETA Forcing Data
   Hourly, daily, and monthly aggregates of NLDAS-3 BETA forcing data (2001-2023) are publicly available for download from the Water Insight AWS S3 Bucket:
 
