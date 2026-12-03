@@ -1,0 +1,157 @@
+---
+id: nldas3-forcings
+name: "NLDAS-3 BETA Forcing Dataset"
+description: "Learn what NLDAS-3 forcing data is currently available, how it is generated, and improvements made over NLDAS-2."
+media:
+  src: /images/dataset/nldas_2_3_precipitation_forcing_dataset.thumbnail.jpg
+  alt: Storm clouds moving over a grassland ecosystem
+  author:
+    name: NASA
+    url: https://science.nasa.gov/
+taxonomy:
+  - name: Topics
+    values:
+      - Water Availability
+      - Drought
+      - Flood
+  - name: Subtopics
+    values:
+      - Drought
+      - Water Availability
+  - name: Source
+    values:
+      - NASA Water Insight
+---
+
+<Block>
+    <Prose>
+    **Spatial Resolution:** 0.01 degree (~1 km)<br/>**Domain Size:** North America, (7 to 72<sup>o</sup> latitude, -169 to -52<sup>o</sup> longitude)<br/>**Temporal Frequency:** Hourly, daily, and monthly<br/>**Latency:** Multiple releases (Early: ~1 day, Late: ~3 weeks, Retrospective, ~6 months)
+    </Prose>
+</Block>
+
+<Block>
+  <Prose>
+  Land surface models like Noah-MP rely on near-surface weather data known as atmospheric forcings to set the upper boundary conditions that drive simulated processes on the ground. These inputs include precipitation, air temperature, humidity, air pressure, wind speed and direction, incoming solar radiation (shortwave), and downward thermal (longwave) radiation. Accurately capturing these weather conditions is critical for realistically simulating the state of the land. Together, they determine how much water enters the system through rain, snow, or dew, how strongly the atmosphere pulls moisture back out through evaporation or plant transpiration, and how energy is balanced at the surface. This story provides an overview of how NLDAS-3 forcings were calculated; for more detailed information about the algorithms and approaches used, see (Maina et al., 2026).
+  </Prose>
+  <Figure>
+    <Image
+      src={'/images/story/nldas3-forcings/nldas3-forcings_variable-table.png'}
+      alt='Near-surface air temperature, near-surface specific humidity, surface pressure, northward wind, eastward wind, downward longwave radiation at the surface, downward shortwave radiation at the surface, total precipitation amount'
+      align='center'
+      />
+    <Caption>NLDAS-3 Forcing Variable Naming and Units</Caption>
+  </Figure>
+</Block>
+
+<Block>
+  <Prose>
+  ### Background Fields
+  In developing NLDAS-3 atmospheric forcings, the NASA Water Insight team made substantial advancements over the NLDAS-2 baseline. Whereas NLDAS-2 downscales fields from the North American Regional Reanalysis (NARR; ~32 km), NLDAS-3 uses the Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2; ~50 km) as the background field for most variables prior to downscaling. Despite its coarser native grid spacing, MERRA-2 leverages the more modern GEOS-5 modeling framework and assimilates a broad suite of observations, including atmospheric temperature, humidity, wind speed, and refractivity retrievals from optical, microwave, and GNSS satellites, alongside direct radiosonde measurements. Beyond this improved reanalysis baseline, NLDAS-3 further enhances the realism of key forcing fields by integrating satellite observations of cloud cover, radiation, and precipitation during downscaling, as outlined below.
+  </Prose>
+</Block>
+
+<Block>
+  <Prose>
+  ### Downscaling and Correction
+  To achieve the 1 km spatial resolution of NLDAS-3, variable-specific downscaling methods are applied to the coarse background fields. Near-surface air temperature is downscaled using a novel dynamic lapse rate regression developed in (Whitney et al., 2025) which infers the local atmospheric temperature profile using adjacent MERRA-2 points rather than relying on a typical static lapse rate assumption. After determining the local lapse rate at the MERRA-2 resolution, 1 km temperatures are estimated by rescaling the coarse temperatures to the high-resolution terrain provided by the Multierror-Removed Improved-Terrain (MERIT) dataset. Once surface temperatures are adapted to the 1 km domain, they are further used to downscale MERRA-2 pressure via the hydrostatic equation, as well as humidity via Wexler’s equation (Cosgrove et al., 2003).
+  </Prose>
+  <Figure>
+    <CompareImage
+      leftImageSrc='/images/story/nldas3-forcings/cca_nldas2_forcing_temp_20200315.png'
+      leftImageAlt='NLDAS-2 Air Temperature at 2 m (2020-03-15)'
+      leftImageLabel='NLDAS-2'
+      rightImageSrc='/images/story/nldas3-forcings/cca_nldas3_forcing_temp_20200315.png'
+      rightImageAlt='NLDAS-3 Air Temperature at 2 m (2020-03-15)'
+      rightImageLabel='NLDAS-3'
+    />
+    <Caption>
+      Comparing NLDAS-2 vs NLDAS-3 2 m Air Temperature (Central California; March 15, 2020)
+    </Caption>
+  </Figure>
+</Block>
+
+<Block>
+  <Prose>
+  Wind speed and direction are downscaled by applying the MicroMet procedure (Liston and Elder, 2006) to MERRA-2 winds given terrain slope and curvature from MERIT. The MicroMet methodology accounts for ridge top wind acceleration, valley sheltering, and topographic flow turning, thereby substantially enhancing near-surface wind estimation in complex terrain.
+
+  Coarse-resolution downward shortwave and longwave radiation are obtained from the Clouds and Earth’s Radiant Energy System (CERES) sensors aboard the Terra and Aqua Earth-observing satellites. For shortwave radiation, the initial downscaling step from 1-degree CERES SYN observations to an intermediate 4 km grid is executed using  a random forest algorithm informed by radiance observations from the Advanced Baseline Imager instruments aboard geostationary GOES satellites. The 4 km shortwave estimates are then bilinearly interpolated to 1 km, and empirically separated into direct and diffuse components. Finally, direct incident radiation is corrected for terrain slope and aspect, and summed with the diffuse component. Downward longwave radiation forcings are also adjusted to 1 km from 1-degree CERES SYN retrievals by estimating an atmospheric emissivity empirically from the high-resolution temperature, humidity, and pressure fields.
+  </Prose>
+</Block>
+
+<Block>
+  <Prose>
+  The rate and spatial distribution of precipitation strongly govern land surface processes; however, it is a particularly challenging variable to downscale due to limitations in the spatial resolution, temporal frequency, domain coverage, and latency of source products.  To construct a seamless North American precipitation forcing, initial NLDAS-3 runs utilize a blend of three data sources. These include the MERRA-2 background (~50 km, hourly), gauge-corrected microwave observations from Integrated Multi-satellitE Retrievals for GPM (IMERG; ~10 km, 30-minute), as well as radar and gauge-based observations from the Canadian Precipitation Analysis (CaPA; ~10 km, daily). 
+  </Prose>
+  <Figure>
+    <CompareImage
+      leftImageSrc='/images/story/nldas3-forcings/cca_merra2_all_precip_20200315.png'
+      leftImageAlt='MERRA-2 Total Precipitation (2020-03-15)'
+      leftImageLabel='MERRA-2'
+      rightImageSrc='/images/story/nldas3-forcings/cca_nldas3_forcing_precip_20200315.png'
+      rightImageAlt='NLDAS-3 Total Precipitation (2020-03-15)'
+      rightImageLabel='NLDAS-3'
+    />
+    <Caption>
+      Comparing MERRA-2 vs NLDAS-3 Daily Precipitation (Central California; March 15, 2020)
+    </Caption>
+  </Figure>
+</Block>
+
+<Block>
+  <Prose>
+  First, each dataset is bilinearly interpolated to an intermediate 4 km grid, spatially redistributed using local monthly cloud frequency, and accumulated to daily totals. Then, an optimal interpolation technique based on the Bratseth algorithm adjusts the MERRA-2 background based on the CaPA and IMERG inputs in proportion to their spatial error covariance (Bratseth, 1986). Due to high-elevation biases and observation sparsity for some locations, CaPA observations are only retained if they exceed a high threshold of confidence. The resulting blended 4 km daily estimate is then downscaled to 1 km using the same monthly cloud-frequency method and finally disaggregated to an hourly cadence according to the precipitation timing in MERRA-2 and IMERG.
+  </Prose>
+</Block>
+
+<Block>
+  <Prose>
+  ### Near Real-Time Source Data
+  Many of the source datasets required for the retrospective NLDAS-3 forcings have multi-day latencies. To provide near-real-time land surface diagnostics, the Water Insight team plans to release Early and Late Look model runs. The Early Look will be generated the day after an event, relying mainly on GEOS-IT forcings alongside GOES and IMERG-Early satellite observations. The Late Look will be released once MERRA-2 becomes available (about three weeks later) and integrates IMERG-Late and CaPA precipitation data. Finally, the Retrospective dataset will be produced once CERES SYN1deg and additional satellite retrievals needed for land surface data assimilation are available, several months after the event. With the exception of wind and precipitation, all forcing variables derived from GEOS-IT are bias-corrected to match the distribution of MERRA-2. 
+  </Prose>
+
+  <Figure>
+    <Image
+      src={'/images/story/nldas3-forcings/nldas3-forcings_nrt-table.png'}
+      alt=''
+      align='center'
+      />
+  <Caption>NLDAS-3 Product Timeline</Caption>
+  </Figure>
+</Block>
+
+<Block>
+  <Prose>
+  ### Looking Ahead to FINAL Forcing Data
+  After receiving feedback from early adopters of the NLDAS-3 BETA forcing dataset, the Water Insight team is implementing a series of improvements that will eventually be released as FINAL, and used to drive an updated land surface model run. In particular, the dynamic lapse rate correction routine will be updated to resolve coastal artifacts, and the precipitation blend will be updated to improve representation of orographic and high-intensity rainfall events by utilizing CaPA as the background field, and adjusting to radar-derived PRISM data where available. Beyond the updated ingredients for the blend, the new precipitation forcing calibrates the Bratseth optimal interpolation with a new algorithmic step which differentiates skill at capturing precipitation amplitude from skill at preserving spatial texture. The FINAL forcing data will be released around March of 2027.
+  ### Acquiring BETA Forcing Data
+  Hourly, daily, and monthly aggregates of NLDAS-3 BETA forcing data (2001-2023) are publicly available for download from the Water Insight AWS S3 Bucket:
+
+  [s3://nasa-waterinsight/NLDAS3/forcing/](s3://nasa-waterinsight/NLDAS3/forcing/)
+
+  For instructions on how to access the data, visit the Water Insight github page here:
+
+  [https://github.com/NASAWaterInsight/NLDAS-3](https://github.com/NASAWaterInsight/NLDAS-3#data-access)
+  </Prose>
+</Block>
+
+<Block>
+  <Prose>
+  ### Citations
+ 
+  Bratseth, A.M. (1986), Statistical interpolation by means of successive corrections. Tellus A, 38A: 439-447. https://doi.org/10.1111/j.1600-0870.1986.tb00476.x
+
+  Cosgrove, B. A., Lohmann, D., Mitchell, K. E., Houser, P. R., Wood, E. F., Schaake, J. C., et al. (2003). Real-time and retrospective forcing in the North American Land Data Assimilation System (NLDAS) project. Journal of Geophysical Research: Atmospheres, 108(D22). https://doi.org/10.1029/2002JD003118
+  
+  Liston, G. E., and K. Elder, 2006: A Meteorological Distribution System for High-Resolution Terrestrial Modeling (MicroMet). J. Hydrometeor., 7, 217–234, https://doi.org/10.1175/JHM486.1.
+
+  Maina, F. Z., and Coauthors, 2026: Retrospective and Near-Real-Time Surface Meteorology in the North American Land Data Assimilation System Phase 3 (NLDAS-3). J. Hydrometeor., 27, 1713–1744, https://doi.org/10.1175/JHM-D-26-0022.1.
+
+  Whitney, K. M., S. V. Kumar, D. M. Mocko, J. M. Pflug, J. D. Bolten, F. Z. Maina, M. L. Wrzesien, and C. R. Hain, 2025: Quantifying the Impacts of Dynamic Lapse Regimes on Snow Simulations over Complex Terrains. J. Hydrometeor., 26, 1525–1560, https://doi.org/10.1175/JHM-D-25-0021.1.
+  
+  ### Authorship
+  **Writers:** Mitchell Dodson<sup>1</sup>, Trent Cowan<sup>1</sup>
+
+  <sup>1</sup> The University of Alabama in Huntsville (UAH)
+
+  </Prose>
+</Block>
