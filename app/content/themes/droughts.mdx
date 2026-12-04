@@ -14,20 +14,7 @@ taxonomy:
     values:
       - Drought
 ---
-<Block>
-  <Figure>
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', width: '100%' }}>
-      <a href="https://deploy-preview-2--water-insight.netlify.app/data-catalog" style={{ display: 'block', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', textDecoration: 'none' }}>
-        <img src="/images/themes/data-catalog.png" alt="Dataset" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-        <div style={{ padding: '1rem', textAlign: 'center', fontSize: '1.25rem', fontWeight: '600', color: '#2c3d4f' }}>Dataset</div>
-      </a>
-      <a href="https://deploy-preview-2--water-insight.netlify.app/exploration" style={{ display: 'block', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', textDecoration: 'none' }}>
-        <img src="/images/themes/data-view.png" alt="View Data" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
-        <div style={{ padding: '1rem', textAlign: 'center', fontSize: '1.25rem', fontWeight: '600', color: '#2c3d4f' }}>View Data</div>
-      </a>
-    </div>
-  </Figure>
-</Block>
+
 <Block>
   <Prose>
   ## About Droughts
@@ -36,27 +23,27 @@ taxonomy:
   The USDM employs a convergence of evidence approach, bringing together weather and hydrological data with records of drought impacts, on-the-ground observations and local expert feedback.There are many ways to measure drought, reflecting its multifaceted impact on the ecosystem. This includes meteorological drought, which describes the current deviation from the normal amount of rainfall, agricultural drought, which considers the actual amount of water available for plants in the soil given the amount of precipitation and evapotranspiration, and hydrological drought, which characterizes the effect on lakes, reservoirs, and aquifers. Since there is a wide variety between regions in what is considered “normal” precipitation, soil moisture, and water storage amount, drought is usually measured in terms of the current position of a drought metric in the distribution of historical values for each locale. For example, the Standardized Precipitation Index (SPI) calculates how many standard deviations the recent amount of rainfall is away from the local mean value, and soil moisture percentiles describe the percentage of time in the known history that less water is available for vegetation.
 
   Over the past decade, numerous new drought-related datasets have been developed that have been integrated into the operational decision-making process by the USDM. These include drought metrics from advanced land surface model simulations that can provide spatial and temporal information over areas that aren’t covered by ground-based observational networks. The long-term data record, quality meteorological inputs and soil physics, and near real-time forecasting capability of land surface modeling products from NLDAS-2 and SPoRT-LIS datasets have provided the information that agriculturalists, policy makers, and the general public need to evaluate drought and take action to mitigate the negative effects. The upcoming release of the NLDAS-3 data system will improve upon this legacy by producing data at an unprecedented 1-km resolution and by integrating an improved system for modeling vegetation and groundwater storage, which can increase the information quality and reduce the cost of managing resources during periods of drought.
-  
-                    <Figure style={{ textAlign: "center" }}>
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        disablePictureInPicture
-                        disableRemotePlayback
-                        height={"450px"}
-                        style={{ textAlign: "center", maxWidth: "100%" }}
-                    >
-                        <source src={"https://svs.gsfc.nasa.gov/vis/a000000/a005000/a005051/fire_hyro_VIZ01_final_HD_1080p59.94.mp4"} type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
-                    <Caption>
-                      <div>
-                        Drought conditions set the stage for an intense fire season in California in 2021.  
-                        <p><i>Video credit: [NASA Scientific Visualization Studio](https://svs.gsfc.nasa.gov/)</i></p>
-                      </div>
-                    </Caption>
-                </Figure>
+
+<Figure style={{ textAlign: "center" }}>
+  <video
+      autoPlay
+      loop
+      muted
+      disablePictureInPicture
+      disableRemotePlayback
+      height={"450px"}
+      style={{ textAlign: "center", maxWidth: "100%" }}
+  >
+    <source src={"https://svs.gsfc.nasa.gov/vis/a000000/a005000/a005051/fire_hyro_VIZ01_final_HD_1080p59.94.mp4"} type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <Caption>
+    <div>
+      Drought conditions set the stage for an intense fire season in California in 2021.  
+      <p><i>Video credit: [NASA Scientific Visualization Studio](https://svs.gsfc.nasa.gov/)</i></p>
+    </div>
+  </Caption>
+</Figure>
   
   ## Stories
   - [Tale of Two Droughts story from EIS](https://freshwater.eis.smce.nasa.gov/storymap.html)
